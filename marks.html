@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marks Entry</title>
+    <script>
+        function getMarks(){
+            let students = [];
+            for(let i = 1; i <= 20; i++){
+                try{
+                    let a1 = prompt("Enter Assignment 1 marks for student " + i);
+                    let a2 = prompt("Enter Assignment 2 marks for student " + i);
+                    let cat = prompt("Enter CAT marks for student " + i);
+                    let finalExam = prompt("Enter Final Exam marks for student " + i);
+
+                    // Convert to numbers
+                    a1 = Number(a1);
+                    a2 = Number(a2);
+                    cat = Number(cat);
+                    finalExam = Number(finalExam);
+
+                    // Validation
+                    if(isNaN(a1) || isNaN(a2) || isNaN(cat) || isNaN(finalExam)){
+                        throw "Error: You must enter numbers only!";
+                    }
+                    if(a1<0 || a2<0 || cat<0 || finalExam<0){
+                        throw "Error: Marks cannot be negative!";
+                    }
+                    if(a1>100 || a2>100 || cat>30 || finalExam>70){
+                        throw "Error: One or more marks exceed allowed range!";
+                    }
+
+                    students.push({
+                        student: i,
+                        a1: a1,
+                        a2: a2,
+                        cat: cat,
+                        finalExam: finalExam
+                    });
+                }
+                catch(err){
+                    alert(err);
+                    i--; // repeat same student again
+                }
+            }
+
+            console.log(students); // you can display or use
+            alert("Marks entry completed for 20 students");
+        }
+    </script>
+</head>
+<body>
+    <button onclick="getMarks()">Enter Marks</button>
+</body>
+</html>
